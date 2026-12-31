@@ -1,0 +1,12 @@
+{
+  "name": "step-functions-lambda-parallel",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,4 +1,4 @@
 .env
 .aws-sam/
-__pycache__/
-*.pyc
+node_modules/
+dist/

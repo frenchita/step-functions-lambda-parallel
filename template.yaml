@@ -5,9 +5,9 @@ Resources:
   CheckFunction:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: src/
+      CodeUri: dist/
       Handler: app.handler
-      Runtime: python3.13
+      Runtime: nodejs24.x
       Timeout: 5
   OrderWorkflow:
     Type: AWS::Serverless::StateMachine
