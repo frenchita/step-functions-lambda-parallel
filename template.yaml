@@ -1,0 +1,25 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Parallel order checks with Lambda and Step Functions
+Resources:
+  CheckFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: app.handler
+      Runtime: python3.13
+      Timeout: 5
+  OrderWorkflow:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: !Ref AWS::StackName
+      Type: STANDARD
+      DefinitionUri: workflow.asl.json
+      DefinitionSubstitutions:
+        CheckFunctionArn: !GetAtt CheckFunction.Arn
+      Policies:
+        - LambdaInvokePolicy:
+            FunctionName: !Ref CheckFunction
+Outputs:
+  WorkflowArn:
+    Value: !Ref OrderWorkflow
